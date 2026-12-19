@@ -1,0 +1,26 @@
+ACCESS_TOKEN: <token-fromdatabricks>
+______________________________________________________
+setps to get access to the databricks from local machine:
+______________________________________________________
+- databricks auth login --host <workspace url>
+
+databricks auth login --host https://dbc-9f1d4d04-88e4.cloud.databricks.com/settings/workspace/identity-and-access/service-principals?o=2305599894693171
+______________________________________________________
+ - datatrics auth token -p <profile name>
+
+databricks auth token -p maneeshd376@gmail.com
+______________________________________________________
+  - 
+# This example uses a simple GET. For POST or other REST verbs, you may need to provide additional parameters.
+curl -X GET "https://<databricks-instance>/api/2.0/<path-to-endpoint>" \
+     -H "Authorization: Bearer <your-new-pat>"
+
+
+curl -X POST https://<databricks-instance>/api/2.0/token/create \
+-H "Authorization: Bearer <your-existing-access-token>" \
+-H "Content-Type: application/json" \
+-d '{
+  "comment": "New PAT using DB API",
+  "lifetime_seconds": <lifetime-of-pat-in-seconds>
+}'
+______________________________________________________
